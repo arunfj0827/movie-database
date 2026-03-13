@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --netflix-red: #d1d5db;
+  --netflix-black: #141414;
+  --netflix-dark: #181818;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  @apply bg-netflix-black text-white font-netflix;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #141414;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #888;
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbar for Row components */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Accent Loading Animation */
+@keyframes pulse-red {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.netflix-loader {
+  animation: pulse-red 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Backdrop Blur Effect */
+.backdrop-blur-strong {
+  backdrop-filter: blur(10px);
+}
+
+/* Gradient Overlays */
+.gradient-top {
+  background: linear-gradient(to bottom, rgba(20, 20, 20, 0.8) 0%, rgba(20, 20, 20, 0) 100%);
+}
+
+.gradient-bottom {
+  background: linear-gradient(to top, rgba(20, 20, 20, 0.8) 0%, rgba(20, 20, 20, 0) 100%);
+}
+
+.gradient-left {
+  background: linear-gradient(to right, rgba(20, 20, 20, 0.8) 0%, rgba(20, 20, 20, 0) 100%);
+}
+
+.gradient-right {
+  background: linear-gradient(to left, rgba(20, 20, 20, 0.8) 0%, rgba(20, 20, 20, 0) 100%);
+}
+
+/* Hero Banner Gradient */
+.banner-gradient {
+  background: linear-gradient(
+    to top,
+    #141414 0%,
+    rgba(20, 20, 20, 0.8) 60%,
+    rgba(20, 20, 20, 0.4) 100%
+  );
+}
+
+/* Movie Card Hover Effect */
+.movie-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.movie-card:hover {
+  transform: scale(1.05);
+  z-index: 10;
+}
+
+/* Button Transitions */
+.btn-transition {
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-transition:hover {
+  transform: scale(1.05);
+}
+
+/* Top 10 Badge Styles */
+.top10-badge {
+  position: relative;
+  font-family: 'Impact', 'Arial Black', sans-serif;
+  font-weight: 900;
+  font-size: 10rem;
+  line-height: 1;
+  -webkit-text-stroke: 0.25rem #fff;
+  color: transparent;
+}
+
+/* Loading Skeleton */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #2a2a2a 0%,
+    #3a3a3a 50%,
+    #2a2a2a 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Video Player Controls */
+.player-controls {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.video-wrapper:hover .player-controls {
+  opacity: 1;
+}
+
+/* Modal Animations */
+.modal-backdrop {
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal-content {
+  animation: slideUpScale 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUpScale {
+  0% {
+    opacity: 0;
+    transform: translateY(50px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Progress Bar */
+.progress-bar {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.3);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #E50914;
+  transition: width 0.3s ease;
+}
+
+/* Maturity Rating Badge */
+.maturity-badge {
+  @apply inline-flex items-center justify-center px-2 py-1 text-xs font-bold border-2 border-white/60;
+}
+
+/* Genre Chip */
+.genre-chip {
+  @apply inline-block px-3 py-1 mr-2 mb-2 text-sm rounded-full bg-white/10 hover:bg-white/20 transition-colors cursor-pointer;
+}
+
+/* Profile Avatar */
+.profile-avatar {
+  @apply w-28 h-28 rounded cursor-pointer border-4 border-transparent hover:border-white transition-all duration-300;
+}
+
+.profile-avatar:hover {
+  transform: scale(1.1);
+}
